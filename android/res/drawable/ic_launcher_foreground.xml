@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original adaptive-icon foreground: stopwatch ring with hands. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#F2B705"
+        android:pathData="M46,14 h16 v8 h-16 z"/>
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M54,24 a32,32 0 1,0 0.001,0 z M54,33 a23,23 0 1,1 -0.001,0 z"
+        android:fillType="evenOdd"/>
+    <path android:fillColor="#0B6E4F"
+        android:pathData="M51,38 h6 v20 l13,8 l-3,5 l-16,-10 z"/>
+</vector>

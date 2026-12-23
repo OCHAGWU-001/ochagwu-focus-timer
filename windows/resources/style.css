@@ -1,0 +1,66 @@
+:root{
+  --bg:#071f17; --card:#0b3d2c; --card2:#0e4d37; --ink:#f4fbf7; --muted:#b9d8c9;
+  --accent:#f2b705; --focus:#2fbf71; --short:#38b6d3; --long:#9b7ede; --danger:#e4572e;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:linear-gradient(180deg,#071f17,#0a2e21);color:var(--ink);
+  min-height:100vh}
+.app{max-width:560px;margin:0 auto;padding:20px 16px 32px}
+header{text-align:center}
+h1{font-size:1.55rem;margin:.2em 0}
+.tag{color:var(--muted);margin:.2em 0 1em}
+.modes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+button{font:inherit;border:0;border-radius:999px;padding:12px 18px;min-height:48px;
+  background:var(--card2);color:var(--ink);cursor:pointer;font-weight:600}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.modes button[aria-selected="true"]{background:var(--accent);color:#231a00}
+.ring-wrap{position:relative;width:min(78vw,320px);margin:22px auto 6px}
+.ring{width:100%;height:auto;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:#134e3a;stroke-width:14}
+.ring-fg{fill:none;stroke:var(--focus);stroke-width:14;stroke-linecap:round;
+  stroke-dasharray:653.45;stroke-dashoffset:0;transition:stroke-dashoffset .3s linear,stroke .3s}
+.ring-centre{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:24px}
+.clock{font-size:3.4rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.phase-label{color:var(--muted);margin-top:8px;font-weight:600}
+.cycle-dots{margin-top:10px;letter-spacing:6px;font-size:1rem}
+.task-label{display:block;margin:14px 0 6px;font-weight:700}
+#task{width:100%;padding:14px;border-radius:14px;border:2px solid #1b6a4c;
+  background:#06231a;color:var(--ink);font:inherit;min-height:48px}
+.controls{display:flex;gap:10px;justify-content:center;margin:18px 0 4px;flex-wrap:wrap}
+.primary{background:var(--focus);color:#04240f;font-size:1.05rem;padding:14px 26px}
+.status{text-align:center;color:var(--accent);min-height:1.4em;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 8px}
+.stat{background:var(--card);border-radius:16px;padding:12px 4px;text-align:center}
+.stat span{display:block;font-size:1.45rem;font-weight:800}
+.stat small{color:var(--muted);font-size:.72rem}
+.goal-bar{height:10px;background:#134e3a;border-radius:999px;overflow:hidden}
+#goal-fill{height:100%;width:0;background:linear-gradient(90deg,var(--focus),var(--accent));
+  transition:width .4s}
+h2{font-size:1.05rem;margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(14,1fr);gap:5px}
+.cell{aspect-ratio:1;border-radius:4px;background:#123c2d}
+.cell.l1{background:#1d7a4f}.cell.l2{background:#27a866}
+.cell.l3{background:#2fbf71}.cell.l4{background:#f2b705}
+.hint{color:var(--muted);font-size:.85rem}
+.settings{background:var(--card);border-radius:16px;padding:14px 16px;margin-top:20px}
+.settings summary{font-weight:800;cursor:pointer;min-height:48px;display:flex;align-items:center}
+.setting-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 14px}
+.setting-grid label{font-size:.9rem;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.setting-grid input{padding:12px;border-radius:12px;border:2px solid #1b6a4c;
+  background:#06231a;color:var(--ink);font:inherit;min-height:48px}
+footer{text-align:center;color:var(--muted);margin-top:26px;font-size:.85rem}
+@media (max-width:420px){.stats{grid-template-columns:repeat(2,1fr)}.clock{font-size:2.8rem}}
+
+/* Christmas seasonal theme (1-27 Dec, auto-off 28 Dec; see seasonal.js) */
+body.christmas-season{--accent:#d62828;--accent2:#2a9d4f}
+.seasonal-banner{position:relative;z-index:20;text-align:center;font-weight:700;
+  padding:10px 16px;color:#fff;background:linear-gradient(90deg,#14532d,#b91c1c 55%,#14532d);
+  border-bottom:3px solid #f2b705;letter-spacing:.01em}
+.seasonal-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9998}
+.seasonal-snow span{position:absolute;top:-6vh;color:#fff;
+  text-shadow:0 0 4px rgba(90,130,180,.85);animation-name:seasonal-fall;
+  animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+@keyframes seasonal-fall{from{transform:translate3d(0,-6vh,0)}to{transform:translate3d(2vw,108vh,0)}}
+@media (prefers-reduced-motion:reduce){.seasonal-snow{display:none}}

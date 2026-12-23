@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d2c">
+<title>OCHAGWU Focus Timer — Pomodoro study timer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app" aria-label="OCHAGWU Focus Timer">
+  <header>
+    <h1>⏱️ OCHAGWU Focus Timer</h1>
+    <p class="tag">Study in focused rounds. Rest on purpose. Keep the streak green.</p>
+  </header>
+
+  <nav class="modes" role="tablist" aria-label="Timer mode">
+    <button id="mode-focus" role="tab" aria-selected="true">🎯 Focus</button>
+    <button id="mode-short" role="tab" aria-selected="false">☕ Short break</button>
+    <button id="mode-long" role="tab" aria-selected="false">🌿 Long break</button>
+  </nav>
+
+  <section class="ring-wrap" aria-label="Countdown">
+    <svg class="ring" viewBox="0 0 240 240" role="img" aria-label="Time remaining progress ring">
+      <circle class="ring-bg" cx="120" cy="120" r="104"></circle>
+      <circle id="ring-fg" class="ring-fg" cx="120" cy="120" r="104"></circle>
+    </svg>
+    <div class="ring-centre">
+      <div id="clock" class="clock" aria-live="off">25:00</div>
+      <div id="phase-label" class="phase-label">Ready to focus</div>
+      <div id="cycle-dots" class="cycle-dots" aria-label="Sessions in this cycle"></div>
+    </div>
+  </section>
+
+  <label class="task-label" for="task">What are you working on?</label>
+  <input id="task" type="text" maxlength="80" placeholder="e.g. TS Academy — Wireshark notes"
+         autocomplete="off" aria-label="Current task">
+
+  <div class="controls">
+    <button id="btn-start" class="primary">▶ Start focus</button>
+    <button id="btn-skip" aria-label="Skip to next phase">⏭ Skip</button>
+    <button id="btn-reset" aria-label="Reset timer">↺ Reset</button>
+  </div>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+
+  <section class="stats" aria-label="Your progress">
+    <div class="stat"><span id="stat-today">0</span><small>sessions today</small></div>
+    <div class="stat"><span id="stat-streak">0</span><small>day streak 🔥</small></div>
+    <div class="stat"><span id="stat-minutes">0</span><small>focus minutes</small></div>
+    <div class="stat"><span id="stat-goal">0/8</span><small>daily goal</small></div>
+  </section>
+  <div class="goal-bar" aria-hidden="true"><div id="goal-fill"></div></div>
+
+  <section aria-label="Last 28 days">
+    <h2>Last 28 days</h2>
+    <div id="grid" class="grid"></div>
+    <p class="hint">Each square is a day — greener means more focus sessions.</p>
+  </section>
+
+  <details class="settings">
+    <summary>⚙️ Timer settings</summary>
+    <div class="setting-grid">
+      <label>Focus (min)<input id="set-focus" type="number" min="1" max="180" inputmode="numeric"></label>
+      <label>Short break (min)<input id="set-short" type="number" min="1" max="60" inputmode="numeric"></label>
+      <label>Long break (min)<input id="set-long" type="number" min="1" max="90" inputmode="numeric"></label>
+      <label>Sessions before long break<input id="set-cycles" type="number" min="2" max="12" inputmode="numeric"></label>
+      <label>Daily goal (sessions)<input id="set-goal" type="number" min="1" max="24" inputmode="numeric"></label>
+    </div>
+    <button id="btn-save-settings" class="primary">Save settings</button>
+    <p class="hint">Everything is stored only on this device. No account, no ads, works offline.</p>
+  </details>
+
+  <footer>By Isaac Ochagwu Ijachi · OCHAGWU Focus Timer v1.1</footer>
+</main>
+<script src="focus-core.js"></script>
+<script src="app.js"></script>
+<script src="seasonal.js"></script>
+</body>
+</html>
