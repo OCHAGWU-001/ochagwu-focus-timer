@@ -52,4 +52,12 @@ t(() => {
   const h = C.recordSession({ '2026-12-22': 1 }, '2026-12-22');
   assert.strictEqual(h['2026-12-22'], 2);
 });
+t(() => assert.strictEqual(C.formatClock(Infinity), '0:00'));
+t(() => assert.strictEqual(C.formatClock(NaN), '0:00'));
+t(() => assert.strictEqual(C.formatClock('90'), '1:30'));
+t(() => assert.strictEqual(C.progressFraction(NaN, 100), 1));
+t(() => assert.strictEqual(C.progressFraction(Infinity, 100), 0));
+t(() => assert.strictEqual(C.progressFraction(50, Infinity), 0));
+t(() => assert.strictEqual(C.progressFraction(150, 100), 0)); // over-remaining clamps
+t(() => assert.strictEqual(C.progressFraction(-10, 100), 1)); // overtime clamps
 console.log(`All ${n} tests passed.`);

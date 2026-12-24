@@ -51,7 +51,8 @@
   }
 
   function formatClock(totalSeconds) {
-    var sec = Math.max(0, Math.ceil(Number(totalSeconds) || 0));
+    var raw = Number(totalSeconds);
+    var sec = Math.max(0, Math.ceil(isFinite(raw) ? raw : 0));
     var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
     var mm = h > 0 ? String(m).padStart(2, '0') : String(m);
     var ss = String(s).padStart(2, '0');
@@ -59,7 +60,8 @@
   }
 
   function progressFraction(remainingSeconds, totalSeconds) {
-    if (!(totalSeconds > 0)) return 0;
+    if (!(totalSeconds > 0) || !isFinite(totalSeconds)) return 0;
+    if (!isFinite(remainingSeconds)) return remainingSeconds > 0 ? 0 : 1;
     var f = 1 - remainingSeconds / totalSeconds;
     return Math.min(1, Math.max(0, f));
   }
