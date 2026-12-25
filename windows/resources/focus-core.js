@@ -79,14 +79,22 @@
     return dateKey(d);
   }
 
+  /* Stored history can be corrupted or hand-edited (strings, NaN, negative
+     or fractional counts). Sanitise every count before use so summaries
+     stay numeric instead of concatenating strings or turning into NaN. */
+  function sessionCount(v) {
+    var n = Number(v);
+    return isFinite(n) && n > 0 ? Math.floor(n) : 0;
+  }
+
   /* history: { 'YYYY-MM-DD': completedFocusSessions }.
      Streak counts consecutive days with >=1 session ending today, or
      ending yesterday if today has none yet (streak not yet broken). */
   function computeStreak(history, todayKey) {
     var h = history || {};
-    var cursor = (h[todayKey] || 0) > 0 ? todayKey : shiftKey(todayKey, -1);
+    var cursor = sessionCount(h[todayKey]) > 0 ? todayKey : shiftKey(todayKey, -1);
     var streak = 0;
-    while ((h[cursor] || 0) > 0) { streak++; cursor = shiftKey(cursor, -1); }
+    while (sessionCount(h[cursor]) > 0) { streak++; cursor = shiftKey(cursor, -1); }
     return streak;
   }
 
@@ -94,15 +102,15 @@
     var h = history || {}, out = [];
     for (var i = n - 1; i >= 0; i--) {
       var k = shiftKey(todayKey, -i);
-      out.push({ key: k, sessions: h[k] || 0 });
+      out.push({ key: k, sessions: sessionCount(h[k]) });
     }
     return out;
   }
 
   function summarize(history, todayKey, settings) {
     var h = history || {}, s = clampSettings(settings);
-    var total = Object.keys(h).reduce(function (a, k) { return a + (h[k] || 0); }, 0);
-    var today = h[todayKey] || 0;
+    var total = Object.keys(h).reduce(function (a, k) { return a + sessionCount(h[k]); }, 0);
+    var today = sessionCount(h[todayKey]);
     var week = lastNDays(h, todayKey, 7)
       .reduce(function (a, d) { return a + d.sessions; }, 0);
     return {
@@ -116,7 +124,7 @@
 
   function recordSession(history, key) {
     var out = Object.assign({}, history || {});
-    out[key] = (out[key] || 0) + 1;
+    out[key] = sessionCount(out[key]) + 1;
     return out;
   }
 

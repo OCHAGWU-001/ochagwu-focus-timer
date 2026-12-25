@@ -60,4 +60,18 @@ t(() => assert.strictEqual(C.progressFraction(Infinity, 100), 0));
 t(() => assert.strictEqual(C.progressFraction(50, Infinity), 0));
 t(() => assert.strictEqual(C.progressFraction(150, 100), 0)); // over-remaining clamps
 t(() => assert.strictEqual(C.progressFraction(-10, 100), 1)); // overtime clamps
+t(() => { // corrupted stored history must not break summaries
+  const s = C.summarize(
+    { '2026-12-22': '2', '2026-12-21': NaN, '2026-12-20': -3, '2026-12-19': 1.9 },
+    '2026-12-22');
+  assert.strictEqual(s.today, 2);
+  assert.strictEqual(s.total, 3); // 2 + 0 + 0 + floor(1.9)
+  assert.strictEqual(s.week, 3);
+  assert.strictEqual(s.streak, 1); // NaN yesterday breaks it, no NaN leak
+  assert.strictEqual(typeof s.goalFraction, 'number');
+});
+t(() => assert.strictEqual(C.recordSession({ '2026-12-22': '2' }, '2026-12-22')['2026-12-22'], 3));
+t(() => assert.strictEqual(C.recordSession({ '2026-12-22': NaN }, '2026-12-22')['2026-12-22'], 1));
+t(() => assert.strictEqual(
+  C.lastNDays({ '2026-12-22': '4' }, '2026-12-22', 1)[0].sessions, 4));
 console.log(`All ${n} tests passed.`);
