@@ -74,4 +74,10 @@ t(() => assert.strictEqual(C.recordSession({ '2026-12-22': '2' }, '2026-12-22')[
 t(() => assert.strictEqual(C.recordSession({ '2026-12-22': NaN }, '2026-12-22')['2026-12-22'], 1));
 t(() => assert.strictEqual(
   C.lastNDays({ '2026-12-22': '4' }, '2026-12-22', 1)[0].sessions, 4));
+// corrupted cycle count must not block the long break forever (26 Dec 2026)
+t(() => assert.deepStrictEqual(C.nextPhase('focus', NaN), { phase: 'short', completedInCycle: 0 }));
+t(() => assert.deepStrictEqual(C.nextPhase('short', NaN), { phase: 'focus', completedInCycle: 0 }));
+t(() => assert.deepStrictEqual(C.nextPhase('focus', -2), { phase: 'short', completedInCycle: 0 }));
+t(() => assert.deepStrictEqual(C.nextPhase('focus', 2.9), { phase: 'short', completedInCycle: 2 }));
+t(() => assert.deepStrictEqual(C.nextPhase('focus', '4'), { phase: 'long', completedInCycle: 4 }));
 console.log(`All ${n} tests passed.`);

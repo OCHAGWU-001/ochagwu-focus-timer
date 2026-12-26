@@ -38,14 +38,18 @@
      INCLUDING the one that just ended (when phase === 'focus'). */
   function nextPhase(phase, completedInCycle, settings) {
     var s = clampSettings(settings);
+    // Sanitise like stored history: a NaN/negative/fractional count from
+    // corrupted state used to pass through, so NaN >= cyclesBeforeLong was
+    // always false and the long break never came.
+    var done = sessionCount(completedInCycle);
     if (phase === 'short' || phase === 'long') {
-      return { phase: 'focus', completedInCycle: phase === 'long' ? 0 : completedInCycle };
+      return { phase: 'focus', completedInCycle: phase === 'long' ? 0 : done };
     }
     if (phase === 'focus') {
-      if (completedInCycle >= s.cyclesBeforeLong) {
-        return { phase: 'long', completedInCycle: completedInCycle };
+      if (done >= s.cyclesBeforeLong) {
+        return { phase: 'long', completedInCycle: done };
       }
-      return { phase: 'short', completedInCycle: completedInCycle };
+      return { phase: 'short', completedInCycle: done };
     }
     throw new Error('Unknown phase: ' + phase);
   }
